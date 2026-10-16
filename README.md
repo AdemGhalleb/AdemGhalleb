@@ -79,7 +79,7 @@
 </a>
 
 <a href="https://langchain-ai.github.io/langgraph/" target="_blank">
-  <img src="https://registry.npmmirror.com/@lobehub/icons-static-png/latest/files/dark/langgraph-color.png"
+  <img src="https://www.readmecodegen.com/api/social-icon?name=langchain"
        alt="langgraph"
        width="50"
        height="50"
@@ -87,12 +87,27 @@
 </a>
 
 <a href="https://www.llamaindex.ai/" target="_blank">
-  <img src="https://registry.npmmirror.com/@lobehub/icons-static-png/latest/files/dark/llamaindex-color.png"
-       alt="llamaindex"
+  <img src="https://www.readmecodegen.com/api/social-icon?name=opencv"
+       alt="opencv"
        width="50"
        height="50"
        style="object-fit: contain; margin: 5px;" />
 </a>
+<a href="https://www.llamaindex.ai/" target="_blank">
+  <img src="https://www.readmecodegen.com/api/social-icon?name=ollama&color=%23ffffff"
+       alt="ollama"
+       width="50"
+       height="50"
+       style="object-fit: contain; margin: 5px;" />
+</a>
+<a href="https://www.llamaindex.ai/" target="_blank">
+  <img src="https://www.readmecodegen.com/api/social-icon?name=pydantic&color=%23ffffff" 
+       alt="pydantic"
+       width="50"
+       height="50"
+       style="object-fit: contain; margin: 5px;" />
+</a>
+
 
 </p>
 
