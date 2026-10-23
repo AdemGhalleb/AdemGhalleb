@@ -1,7 +1,7 @@
 <h1 align="center">Hi , I'm Adem Ghalleb</h1>
 
 <h3 align="center">
-  A software engineering student at INSAT focused on AI engineering, LLM applications, and building scalable intelligent systems
+  Software engineering student at INSAT focused on AI engineering, LLM applications, and building scalable intelligent systems
 </h3>
 
 - I’m currently learning **fullstack development and agentic ai** 
