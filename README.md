@@ -4,7 +4,7 @@
   Software engineering student at INSAT focused on AI engineering, LLM applications, and building scalable intelligent systems
 </h3>
 
-- I’m learning **fullstack development,agentic ai and cloud infrastructure** 
+- I’m learning **fullstack development, agentic ai and cloud infrastructure** 
 - I'm currently building **an agent harness: TOOL**
 - How to reach me: **adghalleb@gmail.com**
 <p align="center">
