@@ -22,7 +22,7 @@ API_URL = "https://api.github.com/search/issues"
 
 
 def fetch_pull_request_contributions(state):
-    """Count public PRs authored by the user in organization repositories."""
+    """Fetch public PR contributions in organization repositories."""
 
     query = f"is:pr is:{state} is:public author:{GITHUB_USERNAME}"
 
@@ -119,7 +119,17 @@ def fetch_pull_request_contributions(state):
             if owner_types[owner] != "Organization":
                 continue
 
-            contributions[owner] = contributions.get(owner, 0) + 1
+            organization = contributions.setdefault(
+                owner, {"merged": 0, "open_pull_requests": []}
+            )
+            if state == "merged":
+                organization["merged"] += 1
+            else:
+                organization["open_pull_requests"].append({
+                    "title": item.get("title", ""),
+                    "url": item.get("html_url", ""),
+                    "repository": repository_name,
+                })
 
         if len(items) < PER_PAGE:
             break
@@ -128,19 +138,23 @@ def fetch_pull_request_contributions(state):
 
 
 def fetch_contributions():
-    """Get merged and open PR totals for organization-owned repositories."""
+    """Get merged totals and open PR details for organizations."""
 
     merged = fetch_pull_request_contributions("merged")
     open_pull_requests = fetch_pull_request_contributions("open")
 
     organizations = set(merged) | set(open_pull_requests)
-    return {
-        organization: {
-            "merged": merged.get(organization, 0),
-            "open": open_pull_requests.get(organization, 0),
+    contributions = {}
+    for organization in organizations:
+        merged_contributions = merged.get(organization, {})
+        open_contributions = open_pull_requests.get(organization, {})
+        contributions[organization] = {
+            "merged": merged_contributions.get("merged", 0),
+            "open_pull_requests": open_contributions.get(
+                "open_pull_requests", []
+            ),
         }
-        for organization in organizations
-    }
+    return contributions
 
 
 def generate_markdown(contributions):
@@ -155,7 +169,7 @@ def generate_markdown(contributions):
     lines = [
         "",
         "<p align=\"left\">",
-        "  <sub>Open and merged pull-request contributions by organization.</sub>",
+        "  <sub>Public open pull requests and merged contributions by organization.</sub>",
         "</p>",
         "",
     ]
@@ -163,12 +177,16 @@ def generate_markdown(contributions):
     for organization, contribution_count in sorted(
         contributions.items(),
         key=lambda contribution: (
-            -(contribution[1]["merged"] + contribution[1]["open"]),
+            -(
+                contribution[1]["merged"]
+                + len(contribution[1]["open_pull_requests"])
+            ),
             contribution[0].lower(),
         ),
     ):
         merged_count = contribution_count["merged"]
-        open_count = contribution_count["open"]
+        open_pull_requests = contribution_count["open_pull_requests"]
+        open_count = len(open_pull_requests)
         organization_url = f"https://github.com/{organization}"
         avatar_url = f"https://github.com/{organization}.png?size=96"
         lines.extend([
@@ -187,6 +205,25 @@ def generate_markdown(contributions):
             f"        <br /><strong>{open_count}</strong> open "
             f"{'pull request' if open_count == 1 else 'pull requests'}",
         ])
+
+        if open_pull_requests:
+            lines.append("        <ul>")
+            for pull_request in sorted(
+                open_pull_requests,
+                key=lambda item: (
+                    item["repository"].lower(),
+                    item["title"].lower(),
+                ),
+            ):
+                lines.append(
+                    "          <li>"
+                    f"<a href=\"{escape_html(pull_request['url'], quote=True)}\">"
+                    f"{escape_html(pull_request['title'])}</a>"
+                    "<br /><sub>"
+                    f"{escape_html(pull_request['repository'])}"
+                    "</sub></li>"
+                )
+            lines.append("        </ul>")
 
         lines.extend([
             "      </td>",

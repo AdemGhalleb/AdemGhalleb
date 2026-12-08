@@ -24,7 +24,7 @@
 <!-- OPEN_SOURCE_CONTRIBUTIONS:START -->
 
 <p align="left">
-  <sub>Open and merged pull-request contributions by organization.</sub>
+  <sub>Public open pull requests and merged contributions by organization.</sub>
 </p>
 
 <table>
