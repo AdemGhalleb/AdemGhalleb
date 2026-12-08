@@ -3,6 +3,7 @@ import json
 import os
 import sys
 from datetime import datetime
+from html import escape as escape_html
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -22,23 +23,8 @@ MAX_PAGES = 10
 API_URL = "https://api.github.com/search/issues"
 
 
-def escape_markdown(text):
-    """Escape Markdown characters in PR titles."""
-    replacements = {
-        "\\": "\\\\",
-        "[": "\\[",
-        "]": "\\]",
-        "|": "\\|",
-    }
-
-    for char, replacement in replacements.items():
-        text = text.replace(char, replacement)
-
-    return text
-
-
 def fetch_merged_pull_requests():
-    """Fetch recently updated merged PRs authored by the user."""
+    """Fetch recently updated merged PRs authored by the user in organization repos."""
 
     query = (
         f"is:pr is:merged is:public "
@@ -55,6 +41,7 @@ def fetch_merged_pull_requests():
         headers["Authorization"] = f"Bearer {GITHUB_TOKEN}"
 
     contributions = []
+    repository_owners = {}
 
     for page in range(1, MAX_PAGES + 1):
         params = urlencode({
@@ -96,10 +83,31 @@ def fetch_merged_pull_requests():
                 "https://api.github.com/repos/"
             )
 
-            # Exclude repositories owned by the profile owner.
-            owner = repository_name.split("/")[0]
+            if not repository_name:
+                continue
 
-            if owner.lower() == GITHUB_USERNAME.lower():
+            if repository_name not in repository_owners:
+                repository_request = Request(repository, headers=headers)
+                try:
+                    with urlopen(repository_request, timeout=30) as response:
+                        repository_data = json.loads(
+                            response.read().decode("utf-8")
+                        )
+                except HTTPError as error:
+                    details = error.read().decode("utf-8", errors="replace")
+                    raise RuntimeError(
+                        f"GitHub API returned HTTP {error.code}: {details}"
+                    ) from error
+                except URLError as error:
+                    raise RuntimeError(
+                        f"Could not connect to GitHub: {error.reason}"
+                    ) from error
+
+                repository_owners[repository_name] = (
+                    repository_data.get("owner", {}).get("type")
+                )
+
+            if repository_owners[repository_name] != "Organization":
                 continue
 
             closed_at = item.get("closed_at")
@@ -139,29 +147,60 @@ def generate_markdown(contributions):
     if not contributions:
         return (
             "\n"
-            "_No merged contributions found yet._\n"
+            "_No merged contributions to organization-owned repositories found yet._\n"
         )
 
     lines = [
         "",
         "<p align=\"left\">",
-        "  <sub>Recent merged pull requests across the open-source ecosystem.</sub>",
+        "  <sub>Recent merged pull requests in organization-owned open-source projects.</sub>",
         "</p>",
         "",
     ]
 
+    grouped_contributions = {}
     for contribution in contributions:
-        title = escape_markdown(contribution["title"])
-        repository = contribution["repository"]
-        repository_url = contribution["repository_url"]
-        pr_url = contribution["url"]
-        merged_at = contribution["merged_at"]
+        grouped_contributions.setdefault(
+            contribution["repository"], []
+        ).append(contribution)
 
-        lines.append(
-            f"- **[{repository}]({repository_url})**"
-            f" · [{title}]({pr_url})"
-            f" · <sub>Merged {merged_at}</sub>"
-        )
+    for repository, repository_contributions in grouped_contributions.items():
+        owner = repository.split("/")[0]
+        repository_url = repository_contributions[0]["repository_url"]
+        organization_url = f"https://github.com/{owner}"
+        avatar_url = f"https://github.com/{owner}.png?size=96"
+        contribution_count = len(repository_contributions)
+
+        lines.extend([
+            "<table>",
+            "  <tbody>",
+            "    <tr>",
+            "      <td width=\"96\" align=\"center\" valign=\"top\">",
+            f"        <a href=\"{escape_html(organization_url, quote=True)}\">"
+            f"<img src=\"{escape_html(avatar_url, quote=True)}\" "
+            f"width=\"72\" height=\"72\" alt=\"{escape_html(owner)} organization avatar\" /></a>",
+            "      </td>",
+            "      <td valign=\"top\">",
+            f"        <h4><a href=\"{escape_html(repository_url, quote=True)}\">"
+            f"{escape_html(repository)}</a></h4>",
+            f"        <sub>{contribution_count} merged "
+            f"{'pull request' if contribution_count == 1 else 'pull requests'}</sub><br /><br />",
+        ])
+
+        for contribution in repository_contributions:
+            lines.append(
+                f"        <a href=\"{escape_html(contribution['url'], quote=True)}\">"
+                f"{escape_html(contribution['title'])}</a>"
+                f" <sub>· {escape_html(contribution['merged_at'])}</sub><br />"
+            )
+
+        lines.extend([
+            "      </td>",
+            "    </tr>",
+            "  </tbody>",
+            "</table>",
+            "",
+        ])
 
     lines.append("")
 
