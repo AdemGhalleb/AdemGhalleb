@@ -2,7 +2,6 @@
 import json
 import os
 import sys
-from datetime import datetime
 from html import escape as escape_html
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
@@ -16,7 +15,6 @@ README_PATH = "README.md"
 START_MARKER = "<!-- OPEN_SOURCE_CONTRIBUTIONS:START -->"
 END_MARKER = "<!-- OPEN_SOURCE_CONTRIBUTIONS:END -->"
 
-MAX_CONTRIBUTIONS = 12
 PER_PAGE = 100
 MAX_PAGES = 10
 
@@ -24,7 +22,7 @@ API_URL = "https://api.github.com/search/issues"
 
 
 def fetch_merged_pull_requests():
-    """Fetch recently updated merged PRs authored by the user in organization repos."""
+    """Count merged public PRs authored by the user in organization repositories."""
 
     query = (
         f"is:pr is:merged is:public "
@@ -40,8 +38,8 @@ def fetch_merged_pull_requests():
     if GITHUB_TOKEN:
         headers["Authorization"] = f"Bearer {GITHUB_TOKEN}"
 
-    contributions = []
-    repository_owners = {}
+    contributions = {}
+    owner_types = {}
 
     for page in range(1, MAX_PAGES + 1):
         params = urlencode({
@@ -77,6 +75,18 @@ def fetch_merged_pull_requests():
         if not items:
             break
 
+        if data.get("incomplete_results"):
+            raise RuntimeError(
+                "GitHub Search API returned incomplete results; "
+                "organization totals cannot be calculated."
+            )
+
+        if data.get("total_count", 0) > PER_PAGE * MAX_PAGES:
+            raise RuntimeError(
+                "GitHub Search API returned more than 1,000 merged pull "
+                "requests; a complete organization total cannot be calculated."
+            )
+
         for item in items:
             repository = item.get("repository_url", "")
             repository_name = repository.removeprefix(
@@ -86,11 +96,15 @@ def fetch_merged_pull_requests():
             if not repository_name:
                 continue
 
-            if repository_name not in repository_owners:
-                repository_request = Request(repository, headers=headers)
+            owner = repository_name.split("/")[0]
+            if owner not in owner_types:
+                account_request = Request(
+                    f"https://api.github.com/users/{owner}",
+                    headers=headers,
+                )
                 try:
-                    with urlopen(repository_request, timeout=30) as response:
-                        repository_data = json.loads(
+                    with urlopen(account_request, timeout=30) as response:
+                        account_data = json.loads(
                             response.read().decode("utf-8")
                         )
                 except HTTPError as error:
@@ -103,37 +117,12 @@ def fetch_merged_pull_requests():
                         f"Could not connect to GitHub: {error.reason}"
                     ) from error
 
-                repository_owners[repository_name] = (
-                    repository_data.get("owner", {}).get("type")
-                )
+                owner_types[owner] = account_data.get("type")
 
-            if repository_owners[repository_name] != "Organization":
+            if owner_types[owner] != "Organization":
                 continue
 
-            closed_at = item.get("closed_at")
-
-            if not closed_at:
-                continue
-
-            merged_date = datetime.fromisoformat(
-                closed_at.replace("Z", "+00:00")
-            ).strftime("%Y-%m-%d")
-
-            contributions.append({
-                "title": item["title"],
-                "url": item["html_url"],
-                "repository": repository_name,
-                "repository_url": (
-                    f"https://github.com/{repository_name}"
-                ),
-                "merged_at": merged_date,
-            })
-
-            if len(contributions) >= MAX_CONTRIBUTIONS:
-                break
-
-        if len(contributions) >= MAX_CONTRIBUTIONS:
-            break
+            contributions[owner] = contributions.get(owner, 0) + 1
 
         if len(items) < PER_PAGE:
             break
@@ -142,7 +131,7 @@ def fetch_merged_pull_requests():
 
 
 def generate_markdown(contributions):
-    """Generate the contribution section."""
+    """Generate organization contribution totals."""
 
     if not contributions:
         return (
@@ -153,24 +142,17 @@ def generate_markdown(contributions):
     lines = [
         "",
         "<p align=\"left\">",
-        "  <sub>Recent merged pull requests in organization-owned open-source projects.</sub>",
+        "  <sub>Total merged pull-request contributions by organization.</sub>",
         "</p>",
         "",
     ]
 
-    grouped_contributions = {}
-    for contribution in contributions:
-        grouped_contributions.setdefault(
-            contribution["repository"], []
-        ).append(contribution)
-
-    for repository, repository_contributions in grouped_contributions.items():
-        owner = repository.split("/")[0]
-        repository_url = repository_contributions[0]["repository_url"]
-        organization_url = f"https://github.com/{owner}"
-        avatar_url = f"https://github.com/{owner}.png?size=96"
-        contribution_count = len(repository_contributions)
-
+    for organization, contribution_count in sorted(
+        contributions.items(),
+        key=lambda contribution: (-contribution[1], contribution[0].lower()),
+    ):
+        organization_url = f"https://github.com/{organization}"
+        avatar_url = f"https://github.com/{organization}.png?size=96"
         lines.extend([
             "<table>",
             "  <tbody>",
@@ -178,21 +160,13 @@ def generate_markdown(contributions):
             "      <td width=\"96\" align=\"center\" valign=\"top\">",
             f"        <a href=\"{escape_html(organization_url, quote=True)}\">"
             f"<img src=\"{escape_html(avatar_url, quote=True)}\" "
-            f"width=\"72\" height=\"72\" alt=\"{escape_html(owner)} organization avatar\" /></a>",
+            f"width=\"72\" height=\"72\" alt=\"{escape_html(organization)} organization avatar\" /></a>",
             "      </td>",
             "      <td valign=\"top\">",
-            f"        <h4><a href=\"{escape_html(repository_url, quote=True)}\">"
-            f"{escape_html(repository)}</a></h4>",
-            f"        <sub>{contribution_count} merged "
-            f"{'pull request' if contribution_count == 1 else 'pull requests'}</sub><br /><br />",
+            f"        <h4>{escape_html(organization)}</h4>",
+            f"        <strong>{contribution_count}</strong> merged "
+            f"{'contribution' if contribution_count == 1 else 'contributions'}",
         ])
-
-        for contribution in repository_contributions:
-            lines.append(
-                f"        <a href=\"{escape_html(contribution['url'], quote=True)}\">"
-                f"{escape_html(contribution['title'])}</a>"
-                f" <sub>· {escape_html(contribution['merged_at'])}</sub><br />"
-            )
 
         lines.extend([
             "      </td>",
@@ -250,7 +224,11 @@ def main():
 
     contributions = fetch_merged_pull_requests()
 
-    print(f"Found {len(contributions)} external merged PRs.")
+    total_contributions = sum(contributions.values())
+    print(
+        f"Found {total_contributions} merged PR contributions across "
+        f"{len(contributions)} organizations."
+    )
 
     markdown = generate_markdown(contributions)
 

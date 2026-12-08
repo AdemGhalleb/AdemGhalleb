@@ -24,19 +24,18 @@
 <!-- OPEN_SOURCE_CONTRIBUTIONS:START -->
 
 <p align="left">
-  <sub>Recent merged pull requests in organization-owned open-source projects.</sub>
+  <sub>Total merged pull-request contributions by organization.</sub>
 </p>
 
 <table>
   <tbody>
     <tr>
       <td width="96" align="center" valign="top">
-        <a href="https://github.com/anomalyco"><img src="https://github.com/anomalyco.png?size=96" width="72" height="72" alt="anomalyco organization avatar" /></a>
+        <a href="https://github.com/Pole-Projet-JEI"><img src="https://github.com/Pole-Projet-JEI.png?size=96" width="72" height="72" alt="Pole-Projet-JEI organization avatar" /></a>
       </td>
       <td valign="top">
-        <h4><a href="https://github.com/anomalyco/opencode">anomalyco/opencode</a></h4>
-        <sub>1 merged pull request</sub><br /><br />
-        <a href="https://github.com/anomalyco/opencode/pull/67420">fix(cli): correctly identify localhost loopback URLs</a> <sub>· 2026-12-01</sub><br />
+        <h4>Pole-Projet-JEI</h4>
+        <strong>23</strong> merged contributions
       </td>
     </tr>
   </tbody>
@@ -46,22 +45,11 @@
   <tbody>
     <tr>
       <td width="96" align="center" valign="top">
-        <a href="https://github.com/Pole-Projet-JEI"><img src="https://github.com/Pole-Projet-JEI.png?size=96" width="72" height="72" alt="Pole-Projet-JEI organization avatar" /></a>
+        <a href="https://github.com/anomalyco"><img src="https://github.com/anomalyco.png?size=96" width="72" height="72" alt="anomalyco organization avatar" /></a>
       </td>
       <td valign="top">
-        <h4><a href="https://github.com/Pole-Projet-JEI/voting-system">Pole-Projet-JEI/voting-system</a></h4>
-        <sub>11 merged pull requests</sub><br /><br />
-        <a href="https://github.com/Pole-Projet-JEI/voting-system/pull/37">Feature/voter brand logos</a> <sub>· 2026-11-18</sub><br />
-        <a href="https://github.com/Pole-Projet-JEI/voting-system/pull/36">feat: port FIE 8 Hackathon heatmap background</a> <sub>· 2026-11-17</sub><br />
-        <a href="https://github.com/Pole-Projet-JEI/voting-system/pull/35">Codex/sse performance characterization</a> <sub>· 2026-11-17</sub><br />
-        <a href="https://github.com/Pole-Projet-JEI/voting-system/pull/34">Codex/performance harness run scoped</a> <sub>· 2026-11-17</sub><br />
-        <a href="https://github.com/Pole-Projet-JEI/voting-system/pull/33">fix(voting): retry transient transaction conflicts</a> <sub>· 2026-11-16</sub><br />
-        <a href="https://github.com/Pole-Projet-JEI/voting-system/pull/32">Fix admin voting flow and team sorting</a> <sub>· 2026-11-16</sub><br />
-        <a href="https://github.com/Pole-Projet-JEI/voting-system/pull/31">Clean up low-severity audit findings</a> <sub>· 2026-11-14</sub><br />
-        <a href="https://github.com/Pole-Projet-JEI/voting-system/pull/30">Harden Node containers and remove self-reference</a> <sub>· 2026-11-14</sub><br />
-        <a href="https://github.com/Pole-Projet-JEI/voting-system/pull/29">Document single-process SSE scalability</a> <sub>· 2026-11-14</sub><br />
-        <a href="https://github.com/Pole-Projet-JEI/voting-system/pull/28">Remove unnecessary admin route redirect</a> <sub>· 2026-11-14</sub><br />
-        <a href="https://github.com/Pole-Projet-JEI/voting-system/pull/27">Revoke admin tokens on logout</a> <sub>· 2026-11-14</sub><br />
+        <h4>anomalyco</h4>
+        <strong>1</strong> merged contribution
       </td>
     </tr>
   </tbody>
