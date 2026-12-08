@@ -22,6 +22,23 @@
 </p>
 
 <!-- OPEN_SOURCE_CONTRIBUTIONS:START -->
+
+<p align="left">
+  <sub>Recent merged pull requests across the open-source ecosystem.</sub>
+</p>
+
+- **[AbdelAziz-Mseddi/projet11-sdn-groupe10](https://github.com/AbdelAziz-Mseddi/projet11-sdn-groupe10)** · [implement frontend](https://github.com/AbdelAziz-Mseddi/projet11-sdn-groupe10/pull/38) · <sub>Merged 2026-12-04</sub>
+- **[AbdelAziz-Mseddi/projet11-sdn-groupe10](https://github.com/AbdelAziz-Mseddi/projet11-sdn-groupe10)** · [Fix RSK-04 catalogue hash compatibility](https://github.com/AbdelAziz-Mseddi/projet11-sdn-groupe10/pull/33) · <sub>Merged 2026-12-02</sub>
+- **[anomalyco/opencode](https://github.com/anomalyco/opencode)** · [fix(cli): correctly identify localhost loopback URLs](https://github.com/anomalyco/opencode/pull/67420) · <sub>Merged 2026-12-01</sub>
+- **[AbdelAziz-Mseddi/projet11-sdn-groupe10](https://github.com/AbdelAziz-Mseddi/projet11-sdn-groupe10)** · [Add DET-05 integration proof](https://github.com/AbdelAziz-Mseddi/projet11-sdn-groupe10/pull/22) · <sub>Merged 2026-11-30</sub>
+- **[AbdelAziz-Mseddi/projet11-sdn-groupe10](https://github.com/AbdelAziz-Mseddi/projet11-sdn-groupe10)** · [Implement detector pipeline for DET-01 to DET-05](https://github.com/AbdelAziz-Mseddi/projet11-sdn-groupe10/pull/8) · <sub>Merged 2026-11-28</sub>
+- **[Pole-Projet-JEI/voting-system](https://github.com/Pole-Projet-JEI/voting-system)** · [Feature/voter brand logos](https://github.com/Pole-Projet-JEI/voting-system/pull/37) · <sub>Merged 2026-11-18</sub>
+- **[Pole-Projet-JEI/voting-system](https://github.com/Pole-Projet-JEI/voting-system)** · [feat: port FIE 8 Hackathon heatmap background](https://github.com/Pole-Projet-JEI/voting-system/pull/36) · <sub>Merged 2026-11-17</sub>
+- **[Pole-Projet-JEI/voting-system](https://github.com/Pole-Projet-JEI/voting-system)** · [Codex/sse performance characterization](https://github.com/Pole-Projet-JEI/voting-system/pull/35) · <sub>Merged 2026-11-17</sub>
+- **[Pole-Projet-JEI/voting-system](https://github.com/Pole-Projet-JEI/voting-system)** · [Codex/performance harness run scoped](https://github.com/Pole-Projet-JEI/voting-system/pull/34) · <sub>Merged 2026-11-17</sub>
+- **[Pole-Projet-JEI/voting-system](https://github.com/Pole-Projet-JEI/voting-system)** · [fix(voting): retry transient transaction conflicts](https://github.com/Pole-Projet-JEI/voting-system/pull/33) · <sub>Merged 2026-11-16</sub>
+- **[Pole-Projet-JEI/voting-system](https://github.com/Pole-Projet-JEI/voting-system)** · [Fix admin voting flow and team sorting](https://github.com/Pole-Projet-JEI/voting-system/pull/32) · <sub>Merged 2026-11-16</sub>
+- **[Pole-Projet-JEI/voting-system](https://github.com/Pole-Projet-JEI/voting-system)** · [Clean up low-severity audit findings](https://github.com/Pole-Projet-JEI/voting-system/pull/31) · <sub>Merged 2026-11-14</sub>
 <!-- OPEN_SOURCE_CONTRIBUTIONS:END -->
 
 ---
