@@ -230,9 +230,7 @@ def generate_markdown(contributions):
             "      <td valign=\"top\">",
             f"        <h4>{escape_html(organization)}</h4>",
             f"        <strong>{merged_count}</strong> merged "
-            f"{'contribution' if merged_count == 1 else 'contributions'}",
             f"        <br /><strong>{open_count}</strong> open "
-            f"{'pull request' if open_count == 1 else 'pull requests'}",
         ])
 
         if open_pull_requests:
