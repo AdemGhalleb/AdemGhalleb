@@ -35,8 +35,7 @@
       </td>
       <td valign="top">
         <h4>Pole-Projet-JEI</h4>
-        <strong>23</strong> merged contributions
-        <br /><strong>0</strong> open pull requests
+        <strong>23</strong> merged         <br /><strong>0</strong> open 
       </td>
     </tr>
   </tbody>
@@ -50,8 +49,7 @@
       </td>
       <td valign="top">
         <h4>anomalyco</h4>
-        <strong>1</strong> merged contribution
-        <br /><strong>0</strong> open pull requests
+        <strong>1</strong> merged         <br /><strong>0</strong> open 
       </td>
     </tr>
   </tbody>
