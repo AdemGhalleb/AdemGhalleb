@@ -27,7 +27,7 @@
   <sub>Public open pull requests and merged contributions by organization.</sub>
 </p>
 
-<table width="320">
+<table align="left" width="320">
   <tbody>
     <tr>
       <td width="64" align="center" valign="top">
@@ -41,7 +41,7 @@
   </tbody>
 </table>
 
-<table width="320">
+<table align="left" width="320">
   <tbody>
     <tr>
       <td width="64" align="center" valign="top">
@@ -54,6 +54,8 @@
     </tr>
   </tbody>
 </table>
+
+<br clear="all" />
 
 <!-- OPEN_SOURCE_CONTRIBUTIONS:END -->
 
