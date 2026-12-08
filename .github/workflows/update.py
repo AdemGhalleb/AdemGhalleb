@@ -24,7 +24,7 @@ API_URL = "https://api.github.com/search/issues"
 def fetch_pull_request_contributions(state):
     """Fetch public PR contributions in organization repositories."""
 
-    query = f"is:pr is:{state} is:public author:{GITHUB_USERNAME}"
+    query = f"is:pr is:{state} author:{GITHUB_USERNAME}"
 
     headers = {
         "Accept": "application/vnd.github+json",
@@ -37,6 +37,7 @@ def fetch_pull_request_contributions(state):
 
     contributions = {}
     owner_types = {}
+    repository_visibility = {}
 
     for page in range(1, MAX_PAGES + 1):
         params = urlencode({
@@ -91,6 +92,34 @@ def fetch_pull_request_contributions(state):
             )
 
             if not repository_name:
+                continue
+
+            if repository_name not in repository_visibility:
+                repository_request = Request(
+                    f"https://api.github.com/repos/{repository_name}",
+                    headers=headers,
+                )
+                try:
+                    with urlopen(repository_request, timeout=30) as response:
+                        repository_data = json.loads(
+                            response.read().decode("utf-8")
+                        )
+                except HTTPError as error:
+                    details = error.read().decode("utf-8", errors="replace")
+                    raise RuntimeError(
+                        f"GitHub API returned HTTP {error.code}: {details}"
+                    ) from error
+                except URLError as error:
+                    raise RuntimeError(
+                        f"Could not connect to GitHub: {error.reason}"
+                    ) from error
+
+                repository_visibility[repository_name] = (
+                    repository_data.get("visibility")
+                    or ("private" if repository_data.get("private") else "public")
+                )
+
+            if repository_visibility[repository_name] != "public":
                 continue
 
             owner = repository_name.split("/")[0]
@@ -285,7 +314,8 @@ def main():
         contribution["merged"] for contribution in contributions.values()
     )
     total_open = sum(
-        contribution["open"] for contribution in contributions.values()
+        len(contribution["open_pull_requests"])
+        for contribution in contributions.values()
     )
     print(
         f"Found {total_merged} merged and {total_open} open PR contributions "
