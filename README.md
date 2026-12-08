@@ -24,7 +24,7 @@
 <!-- OPEN_SOURCE_CONTRIBUTIONS:START -->
 
 <p align="left">
-  <sub>Total merged pull-request contributions by organization.</sub>
+  <sub>Open and merged pull-request contributions by organization.</sub>
 </p>
 
 <table>
@@ -36,6 +36,7 @@
       <td valign="top">
         <h4>Pole-Projet-JEI</h4>
         <strong>23</strong> merged contributions
+        <br /><strong>0</strong> open pull requests
       </td>
     </tr>
   </tbody>
@@ -50,6 +51,7 @@
       <td valign="top">
         <h4>anomalyco</h4>
         <strong>1</strong> merged contribution
+        <br /><strong>0</strong> open pull requests
       </td>
     </tr>
   </tbody>

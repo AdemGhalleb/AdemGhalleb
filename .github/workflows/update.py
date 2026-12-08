@@ -21,13 +21,10 @@ MAX_PAGES = 10
 API_URL = "https://api.github.com/search/issues"
 
 
-def fetch_merged_pull_requests():
-    """Count merged public PRs authored by the user in organization repositories."""
+def fetch_pull_request_contributions(state):
+    """Count public PRs authored by the user in organization repositories."""
 
-    query = (
-        f"is:pr is:merged is:public "
-        f"author:{GITHUB_USERNAME}"
-    )
+    query = f"is:pr is:{state} is:public author:{GITHUB_USERNAME}"
 
     headers = {
         "Accept": "application/vnd.github+json",
@@ -83,8 +80,8 @@ def fetch_merged_pull_requests():
 
         if data.get("total_count", 0) > PER_PAGE * MAX_PAGES:
             raise RuntimeError(
-                "GitHub Search API returned more than 1,000 merged pull "
-                "requests; a complete organization total cannot be calculated."
+                "GitHub Search API returned more than 1,000 pull requests; "
+                "a complete organization total cannot be calculated."
             )
 
         for item in items:
@@ -130,27 +127,48 @@ def fetch_merged_pull_requests():
     return contributions
 
 
+def fetch_contributions():
+    """Get merged and open PR totals for organization-owned repositories."""
+
+    merged = fetch_pull_request_contributions("merged")
+    open_pull_requests = fetch_pull_request_contributions("open")
+
+    organizations = set(merged) | set(open_pull_requests)
+    return {
+        organization: {
+            "merged": merged.get(organization, 0),
+            "open": open_pull_requests.get(organization, 0),
+        }
+        for organization in organizations
+    }
+
+
 def generate_markdown(contributions):
     """Generate organization contribution totals."""
 
     if not contributions:
         return (
             "\n"
-            "_No merged contributions to organization-owned repositories found yet._\n"
+            "_No contributions to organization-owned repositories found yet._\n"
         )
 
     lines = [
         "",
         "<p align=\"left\">",
-        "  <sub>Total merged pull-request contributions by organization.</sub>",
+        "  <sub>Open and merged pull-request contributions by organization.</sub>",
         "</p>",
         "",
     ]
 
     for organization, contribution_count in sorted(
         contributions.items(),
-        key=lambda contribution: (-contribution[1], contribution[0].lower()),
+        key=lambda contribution: (
+            -(contribution[1]["merged"] + contribution[1]["open"]),
+            contribution[0].lower(),
+        ),
     ):
+        merged_count = contribution_count["merged"]
+        open_count = contribution_count["open"]
         organization_url = f"https://github.com/{organization}"
         avatar_url = f"https://github.com/{organization}.png?size=96"
         lines.extend([
@@ -164,8 +182,10 @@ def generate_markdown(contributions):
             "      </td>",
             "      <td valign=\"top\">",
             f"        <h4>{escape_html(organization)}</h4>",
-            f"        <strong>{contribution_count}</strong> merged "
-            f"{'contribution' if contribution_count == 1 else 'contributions'}",
+            f"        <strong>{merged_count}</strong> merged "
+            f"{'contribution' if merged_count == 1 else 'contributions'}",
+            f"        <br /><strong>{open_count}</strong> open "
+            f"{'pull request' if open_count == 1 else 'pull requests'}",
         ])
 
         lines.extend([
@@ -220,14 +240,19 @@ def update_readme(markdown):
 
 
 def main():
-    print(f"Fetching merged PRs for {GITHUB_USERNAME}...")
+    print(f"Fetching open and merged PRs for {GITHUB_USERNAME}...")
 
-    contributions = fetch_merged_pull_requests()
+    contributions = fetch_contributions()
 
-    total_contributions = sum(contributions.values())
+    total_merged = sum(
+        contribution["merged"] for contribution in contributions.values()
+    )
+    total_open = sum(
+        contribution["open"] for contribution in contributions.values()
+    )
     print(
-        f"Found {total_contributions} merged PR contributions across "
-        f"{len(contributions)} organizations."
+        f"Found {total_merged} merged and {total_open} open PR contributions "
+        f"across {len(contributions)} organizations."
     )
 
     markdown = generate_markdown(contributions)
