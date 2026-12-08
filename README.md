@@ -27,11 +27,11 @@
   <sub>Public open pull requests and merged contributions by organization.</sub>
 </p>
 
-<table>
+<table width="320">
   <tbody>
     <tr>
-      <td width="96" align="center" valign="top">
-        <a href="https://github.com/Pole-Projet-JEI"><img src="https://github.com/Pole-Projet-JEI.png?size=96" width="72" height="72" alt="Pole-Projet-JEI organization avatar" /></a>
+      <td width="64" align="center" valign="top">
+        <a href="https://github.com/Pole-Projet-JEI"><img src="https://github.com/Pole-Projet-JEI.png?size=96" width="48" height="48" alt="Pole-Projet-JEI organization avatar" /></a>
       </td>
       <td valign="top">
         <h4>Pole-Projet-JEI</h4>
@@ -42,11 +42,11 @@
   </tbody>
 </table>
 
-<table>
+<table width="320">
   <tbody>
     <tr>
-      <td width="96" align="center" valign="top">
-        <a href="https://github.com/anomalyco"><img src="https://github.com/anomalyco.png?size=96" width="72" height="72" alt="anomalyco organization avatar" /></a>
+      <td width="64" align="center" valign="top">
+        <a href="https://github.com/anomalyco"><img src="https://github.com/anomalyco.png?size=96" width="48" height="48" alt="anomalyco organization avatar" /></a>
       </td>
       <td valign="top">
         <h4>anomalyco</h4>

@@ -219,13 +219,13 @@ def generate_markdown(contributions):
         organization_url = f"https://github.com/{organization}"
         avatar_url = f"https://github.com/{organization}.png?size=96"
         lines.extend([
-            "<table>",
+            "<table width=\"320\">",
             "  <tbody>",
             "    <tr>",
-            "      <td width=\"96\" align=\"center\" valign=\"top\">",
+            "      <td width=\"64\" align=\"center\" valign=\"top\">",
             f"        <a href=\"{escape_html(organization_url, quote=True)}\">"
             f"<img src=\"{escape_html(avatar_url, quote=True)}\" "
-            f"width=\"72\" height=\"72\" alt=\"{escape_html(organization)} organization avatar\" /></a>",
+            f"width=\"48\" height=\"48\" alt=\"{escape_html(organization)} organization avatar\" /></a>",
             "      </td>",
             "      <td valign=\"top\">",
             f"        <h4>{escape_html(organization)}</h4>",
