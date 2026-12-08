@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: read
 
 jobs:
   update-readme:
@@ -27,7 +28,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_USERNAME: AdemGhalleb
-        run: python .github/update.py
+        run: python .github/workflows/update.py
 
       - name: Commit README changes
         run: |
