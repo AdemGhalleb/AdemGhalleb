@@ -219,7 +219,7 @@ def generate_markdown(contributions):
         organization_url = f"https://github.com/{organization}"
         avatar_url = f"https://github.com/{organization}.png?size=96"
         lines.extend([
-            "<table width=\"320\">",
+            "<table align=\"left\" width=\"320\">",
             "  <tbody>",
             "    <tr>",
             "      <td width=\"64\" align=\"center\" valign=\"top\">",
@@ -260,7 +260,7 @@ def generate_markdown(contributions):
             "",
         ])
 
-    lines.append("")
+    lines.extend(["<br clear=\"all\" />", ""])
 
     return "\n".join(lines)
 
