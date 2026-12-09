@@ -56,7 +56,6 @@
 </table>
 
 <br clear="all" />
-
 <!-- OPEN_SOURCE_CONTRIBUTIONS:END -->
 
 ---
