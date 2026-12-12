@@ -55,6 +55,23 @@
   </tbody>
 </table>
 
+<table align="left" width="320">
+  <tbody>
+    <tr>
+      <td width="64" align="center" valign="top">
+        <a href="https://github.com/kedacore"><img src="https://github.com/kedacore.png?size=96" width="48" height="48" alt="kedacore organization avatar" /></a>
+      </td>
+      <td valign="top">
+        <h4>kedacore</h4>
+        <strong>0</strong> merged         <br /><strong>1</strong> open 
+        <ul>
+          <li><a href="https://github.com/kedacore/keda/pull/8479">Azure monitor: handle unexpected metric response cardinality</a><br /><sub>kedacore/keda</sub></li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
 <br clear="all" />
 <!-- OPEN_SOURCE_CONTRIBUTIONS:END -->
 
