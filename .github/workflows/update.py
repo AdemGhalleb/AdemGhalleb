@@ -233,24 +233,6 @@ def generate_markdown(contributions):
             f"        <br /><strong>{open_count}</strong> open "
         ])
 
-        if open_pull_requests:
-            lines.append("        <ul>")
-            for pull_request in sorted(
-                open_pull_requests,
-                key=lambda item: (
-                    item["repository"].lower(),
-                    item["title"].lower(),
-                ),
-            ):
-                lines.append(
-                    "          <li>"
-                    f"<a href=\"{escape_html(pull_request['url'], quote=True)}\">"
-                    f"{escape_html(pull_request['title'])}</a>"
-                    "<br /><sub>"
-                    f"{escape_html(pull_request['repository'])}"
-                    "</sub></li>"
-                )
-            lines.append("        </ul>")
 
         lines.extend([
             "      </td>",
