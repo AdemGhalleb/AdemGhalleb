@@ -64,9 +64,6 @@
       <td valign="top">
         <h4>kedacore</h4>
         <strong>0</strong> merged         <br /><strong>1</strong> open 
-        <ul>
-          <li><a href="https://github.com/kedacore/keda/pull/8479">Azure monitor: handle unexpected metric response cardinality</a><br /><sub>kedacore/keda</sub></li>
-        </ul>
       </td>
     </tr>
   </tbody>
