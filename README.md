@@ -63,7 +63,7 @@
       </td>
       <td valign="top">
         <h4>kedacore</h4>
-        <strong>0</strong> merged         <br /><strong>1</strong> open 
+        <strong>1</strong> merged         <br /><strong>0</strong> open 
       </td>
     </tr>
   </tbody>
