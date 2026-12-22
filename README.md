@@ -69,6 +69,20 @@
   </tbody>
 </table>
 
+<table align="left" width="320">
+  <tbody>
+    <tr>
+      <td width="64" align="center" valign="top">
+        <a href="https://github.com/traceroot-ai"><img src="https://github.com/traceroot-ai.png?size=96" width="48" height="48" alt="traceroot-ai organization avatar" /></a>
+      </td>
+      <td valign="top">
+        <h4>traceroot-ai</h4>
+        <strong>0</strong> merged         <br /><strong>1</strong> open 
+      </td>
+    </tr>
+  </tbody>
+</table>
+
 <br clear="all" />
 <!-- OPEN_SOURCE_CONTRIBUTIONS:END -->
 
